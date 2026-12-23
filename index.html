@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="vi" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <title>Giáng sinh của cậu ✦ 25.12</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    #wish {
+      left: 54%;
+      top: 50%;
+      width: 43%;
+      max-width: 740px;
+      text-align: left;
+    }
+
+    #letter { opacity: 0; }
+    #letter.reading { opacity: 1; }
+    #letter [hidden] { display: none !important; }
+
+    .letter-art {
+      display: block;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    #garland {
+      height: clamp(42px, 10vh, 95px);
+      margin-bottom: .15rem;
+    }
+
+    #pine {
+      height: clamp(26px, 5.8vh, 52px);
+      margin-top: .7rem;
+    }
+
+    #letter .copy { padding-inline: 5%; }
+
+    #letter h1 {
+      margin: 0 0 .23em;
+      font-family: "Edwardian Script ITC", "Snell Roundhand",
+                   "Monotype Corsiva", "URW Chancery L", Georgia, serif;
+      font-size: clamp(32px, min(6.2vw, 12vh), 104px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -.045em;
+      color: #fff5f8;
+      text-shadow: 0 0 12px #ffb0d558, 0 0 32px #de6bad45;
+    }
+
+    #letter .recipient {
+      margin: 0 0 .32em;
+      font: italic 500 clamp(15px, 1.45vw, 23px)/1.35
+            "Times New Roman", "Liberation Serif", serif;
+      color: #f3c7d9;
+    }
+
+    #letter h2 {
+      margin: 0 0 .55em;
+      font: 600 clamp(23px, 2.65vw, 43px)/1.22
+            "Times New Roman", "Liberation Serif", serif;
+      color: #fff2f6;
+      text-shadow: 0 0 16px #ed96bc40;
+    }
+
+    #letter .message,
+    #letter .aside {
+      display: block;
+      margin: 0;
+      font: 400 clamp(15px, 1.35vw, 22px)/1.72
+            "Times New Roman", "Liberation Serif", serif;
+      color: #f9e4ef;
+      letter-spacing: normal;
+      opacity: 1;
+      transition: none;
+    }
+
+    #letter .signature {
+      display: block;
+      margin-top: .85em;
+      font: italic 400 clamp(14px, 1.18vw, 19px)/1.4 Georgia, serif;
+      color: #eab1cd;
+      opacity: 1;
+      transition: none;
+    }
+
+    #letter .glyph { display: inline-block; }
+
+    #secretCard { padding-block: clamp(10px, 3vh, 36px); }
+
+    #letter .listen {
+      margin: 0 0 .27em;
+      font: 500 clamp(38px, 5.2vw, 84px)/1.15 Georgia, serif;
+      letter-spacing: .09em;
+      color: #fff2fa;
+      text-shadow: 0 0 22px #ff9dce66;
+    }
+
+    #letter .aside {
+      margin: .4em 0 .65em;
+      font-style: italic;
+      color: #f2cada;
+    }
+
+    #letter .question { margin: 0; }
+
+    /* Giữ chỗ cho cả câu để LISTEN đứng yên khi dòng dưới đang gõ. */
+    #asideTail { visibility: hidden; }
+    #question.waiting { visibility: hidden; }
+
+    .flying-glyph {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 8;
+      pointer-events: none;
+      user-select: none;
+      transform-origin: top left;
+      color: #ffecf6;
+      text-shadow: 0 0 9px #ff9ece, 0 0 19px #f47cbb;
+      will-change: transform, opacity;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      #wish {
+        left: 5%;
+        top: 75%;
+        width: 90%;
+        max-width: none;
+        text-align: center;
+      }
+
+      #letter .copy { padding: 0; }
+      #garland { height: min(5vh, 39px); margin: 0; }
+      #letter h1 { font-size: min(10.5vw, 5.7vh); margin: 0; }
+      #letter .recipient { font-size: min(3.7vw, 1.9vh); margin: 0; }
+      #letter h2 { font-size: min(6.1vw, 3.4vh); margin: .12em 0 .24em; }
+      #letter .message, #letter .aside { font-size: min(3.75vw, 2.05vh); line-height: 1.48; }
+      #letter .signature { font-size: min(3.5vw, 1.85vh); margin-top: .42em; }
+      #pine { height: min(3.7vh, 31px); margin-top: .25em; }
+      #letter .listen { font-size: clamp(32px, 9vw, 52px); }
+      #secretCard { padding-block: 4px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      #garland { height: 9vh; }
+      #letter h1 { font-size: min(5.9vw, 12vh); }
+      #letter .recipient, #letter .signature { font-size: 3.3vh; }
+      #letter h2 { font-size: 5.9vh; }
+      #letter .message, #letter .aside { font-size: 3.7vh; line-height: 1.43; }
+      #pine { height: 5.8vh; margin-top: .2em; }
+      #letter .listen { font-size: 10vh; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <button id="gift" type="button" aria-label="Mở quà Giáng sinh">
+      <canvas id="box" width="1320" height="1320"></canvas>
+      <canvas id="lid" width="1320" height="1320"></canvas>
+    </button>
+
+    <audio id="music" src="assets/nhac.mp3" preload="auto" loop></audio>
+
+    <button id="littleGift" type="button"
+            aria-label="Mở hộp quà dưới cây để đọc lời chúc" hidden>
+      <canvas width="190" height="190"></canvas>
+    </button>
+
+    <button id="star" type="button"
+            aria-label="Bật ánh sáng chạy quanh cây thông" hidden></button>
+
+    <article id="wish" aria-hidden="true">
+      <div id="letter" aria-hidden="true">
+        <canvas id="garland" class="letter-art" aria-hidden="true"></canvas>
+
+        <div class="copy">
+          <!-- Thiệp đầu tiên khi mở quà dưới cây. -->
+          <section id="firstCard">
+            <h1>Merry Christmas</h1>
+            <div class="recipient">Gửi cậu,</div>
+            <h2>Giáng sinh an lành!</h2>
+
+            <p class="message">
+              Mong mùa đông này thật dịu dàng với cậu.<br>
+              Giữa bao điều cậu ước cho mọi người,<br>
+              nhớ dành một điều cho riêng mình nhé.
+            </p>
+
+            <em class="signature"><span id="silentWord">Silent</span> night.</em>
+          </section>
+
+          <!-- Thiệp chỉ mở sau một lần cây tan rồi tụ lại. -->
+          <section id="secretCard" hidden>
+            <h2 class="listen" id="listenWord">LISTEN</h2>
+            <p class="aside"><span id="asideTyped"></span><span id="asideTail"></span></p>
+            <h2 class="question waiting" id="question">Cuối tuần cậu rảnh hôm nào?</h2>
+          </section>
+        </div>
+
+        <canvas id="pine" class="letter-art" aria-hidden="true"></canvas>
+      </div>
+    </article>
+
+    <footer id="hint" hidden>
+      <span>Cuộn xuống để cây tan, cuộn lên để tụ lại · Bấm sao để thắp sáng · Mở quà để đọc lời chúc</span>
+      <span>Vuốt để cây tan hoặc tụ lại · Chạm sao để thắp sáng · Mở quà để đọc lời chúc</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+
+  <script type="module">
+    const $ = id => document.getElementById(id);
+    const letter = $("letter");
+    const first = $("firstCard");
+    const secret = $("secretCard");
+    const typed = $("asideTyped");
+    const tail = $("asideTail");
+    const question = $("question");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // ================= DÂY ĐÈN VÀ NHÀNH THÔNG =================
+
+    function paint(canvas, draw) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      draw(ctx, w, h);
+    }
+
+    function line(ctx, x1, y1, x2, y2, color, width) {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
+    function drawGarland(ctx, w, h) {
+      const colors = ["#ffd5e6", "#ed8ec4", "#ffdfa9", "#c5a6ef"];
+      const unit = Math.min(w / 540, h / 78);
+      const wireX = u => w * (.025 + .95 * u);
+
+      function wireY(u) {
+        const t = (u * 3) % 1;
+        return h * (.12 + .32 * 4 * t * (1 - t));
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(wireX(0), wireY(0));
+      for (let i = 1; i <= 180; i++) {
+        const u = i / 180;
+        ctx.lineTo(wireX(u), wireY(u));
+      }
+      ctx.strokeStyle = "#d4a2c6";
+      ctx.lineWidth = Math.max(.8, 1.1 * unit);
+      ctx.stroke();
+
+      const count = w < 420 ? 23 : 32;
+      for (let i = 0; i < count; i++) {
+        const u = (i + .5) / count;
+        const color = colors[i % colors.length];
+
+        ctx.save();
+        ctx.translate(wireX(u), wireY(u));
+        ctx.rotate(.24 * Math.cos(u * 6 * Math.PI));
+        line(ctx, 0, 0, 0, 3 * unit, "#c299af", unit);
+        ctx.shadowBlur = 6 * unit;
+        ctx.shadowColor = color;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(0, 6.3 * unit, 2.1 * unit, 3.7 * unit, 0, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const [u, color] of [[.16, "#f39cc5"], [.50, "#ffdbac"], [.84, "#c5a8ec"]]) {
+        const x = wireX(u), y = wireY(u);
+        const r = 8.1 * unit, cy = y + 21 * unit;
+        line(ctx, x, y, x, cy - r, "#e1c0d2", unit);
+
+        ctx.fillStyle = "#edcfb2";
+        ctx.fillRect(x - 2.5 * unit, cy - r - 2 * unit, 5 * unit, 3 * unit);
+
+        const shine = ctx.createRadialGradient(x-r*.4, cy-r*.45, 0, x, cy, r);
+        shine.addColorStop(0, "#fff0f6");
+        shine.addColorStop(.35, color);
+        shine.addColorStop(1, "#70295b");
+
+        ctx.beginPath();
+        ctx.arc(x, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = shine;
+        ctx.fill();
+        ctx.lineWidth = unit;
+        ctx.strokeStyle = color;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x, cy, r*.68, Math.PI*1.08, Math.PI*1.52);
+        ctx.strokeStyle = "#fff2ef";
+        ctx.stroke();
+      }
+    }
+
+    function drawPine(ctx, w, h) {
+      const scale = Math.min(w / 430, h / 46);
+      ctx.save();
+      ctx.translate(w / 2, h * .52);
+      ctx.scale(scale, scale);
+
+      for (const direction of [-1, 1]) {
+        ctx.save();
+        ctx.scale(direction, 1);
+
+        ctx.beginPath();
+        ctx.moveTo(2, 0);
+        ctx.quadraticCurveTo(42, 8, 88, -7);
+        ctx.strokeStyle = "#d9b59b";
+        ctx.lineWidth = 1.35;
+        ctx.stroke();
+
+        for (let i = 0; i < 14; i++) {
+          const u = i / 14;
+          const x = 8 + 76*u;
+          const y = 2 + 3*Math.sin(u*Math.PI) - 8*u*u;
+          const length = 11 - 6*u;
+          line(ctx, x, y, x+length, y-length, i%2 ? "#bad9d1" : "#86b8af", 1.25);
+          line(ctx, x, y, x+length+2, y+length*.64, i%2 ? "#89b1a9" : "#c2d2c5", 1.15);
+        }
+
+        for (const [x, y] of [[18,-3], [22,-6], [26,-3]]) {
+          ctx.beginPath();
+          ctx.arc(x, y, 2.6, 0, Math.PI*2);
+          ctx.fillStyle = "#eaa0bb";
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(9, -13, 24, -12, 20, -4);
+        ctx.bezierCurveTo(16, 2, 6, 2, 0, 0);
+        ctx.fillStyle = "#a74d76";
+        ctx.fill();
+        ctx.strokeStyle = "#ffcee0";
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(2, 1);
+        ctx.quadraticCurveTo(5, 9, 13, 13);
+        ctx.strokeStyle = "#efa6c4";
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 3, 0, Math.PI*2);
+      ctx.fillStyle = "#ffe1e6";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function repaintArt() {
+      paint($("garland"), drawGarland);
+      paint($("pine"), drawPine);
+    }
+
+    repaintArt();
+    const artObserver = new ResizeObserver(repaintArt);
+    artObserver.observe($("garland"));
+    artObserver.observe($("pine"));
+
+    // ================= SILENT → LISTEN =================
+
+    const asideText = "Tớ có chuyện này…";
+
+    // position = 0 khi tụ, 1 khi tan.
+    const LEAVE = .045;
+    const SCATTERED = .90;
+    const GATHERED = .018;
+
+    function splitWord(element) {
+      const word = element.textContent.trim();
+      element.setAttribute("aria-label", word);
+      element.replaceChildren();
+
+      return [...word].map(char => {
+        const span = document.createElement("span");
+        span.className = "glyph";
+        span.textContent = char;
+        span.setAttribute("aria-hidden", "true");
+        element.append(span);
+        return span;
+      });
+    }
+
+    const sources = splitWord($("silentWord"));
+    const targets = splitWord($("listenWord"));
+
+    // Từng chữ của SILENT tìm đúng vị trí của nó trong LISTEN.
+    const destination = [..."SILENT"].map(char => "LISTEN".indexOf(char));
+
+    let phase = "waiting";
+    let unlocked = false;
+    let crossedThreshold = false;
+    let flying = [];
+    let timer = 0;
+
+    function reading(on) {
+      letter.classList.toggle("reading", on);
+      letter.setAttribute("aria-hidden", String(!on));
+    }
+
+    function clearFlight() {
+      for (const particle of flying) particle.el.remove();
+      flying = [];
+    }
+
+    // function showFirst() {
+    //   clearTimeout(timer);
+    //   clearFlight();
+    //   first.hidden = false;
+    //   secret.hidden = true;
+    //   reading(true);
+    //   phase = "first";
+    // }
+    
+        function showFirst() {
+      clearTimeout(timer);
+      clearFlight();
+
+      first.hidden = false;
+      secret.hidden = true;
+      phase = "first";
+
+      // Dọn phần chữ còn ẩn nếu người xem vừa cuộn giữa lúc đang gõ.
+      for (const span of first.querySelectorAll("[data-type-tail]")) {
+        span.replaceWith(document.createTextNode(span.textContent));
+      }
+      first.normalize();
+
+      if (reduced.matches) {
+        reading(true);
+        return;
+      }
+
+      // Giữ nguyên các thẻ .glyph của chữ Silent để sau này ghép thành LISTEN.
+      const walker = document.createTreeWalker(first, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        if (walker.currentNode.textContent.trim()) {
+          nodes.push(walker.currentNode);
+        }
+      }
+
+      const segmenter = typeof Intl.Segmenter === "function"
+        ? new Intl.Segmenter("vi", { granularity: "grapheme" })
+        : null;
+
+      const runs = nodes.map(node => {
+        const text = node.textContent.replace(/\s+/gu, " ");
+        const chars = segmenter
+          ? Array.from(segmenter.segment(text), item => item.segment)
+          : Array.from(text);
+
+        const visible = document.createTextNode("");
+        const hidden = document.createElement("span");
+        hidden.dataset.typeTail = "";
+        hidden.style.visibility = "hidden";
+        hidden.textContent = text;
+
+        const block = node.parentElement.closest("h1, h2, .recipient, .message, .signature");
+        node.replaceWith(visible, hidden);
+
+        return { chars, visible, hidden, block, index: 0 };
+      });
+
+      reading(true);
+
+      let row = 0;
+
+      function typeNext() {
+        if (phase !== "first" || row >= runs.length) return;
+
+        const run = runs[row];
+        const ch = run.chars[run.index++];
+        run.visible.appendData(ch);
+        run.hidden.textContent = run.chars.slice(run.index).join("");
+
+        let delay = /[,.!?…]/u.test(ch) ? 115 : 31;
+
+        if (run.index === run.chars.length) {
+          run.hidden.remove();
+          row++;
+
+          if (row === runs.length) return;
+
+          if (runs[row].block !== run.block) {
+            delay = 230; // Sang tiêu đề, đoạn chúc hoặc chữ ký.
+          } else if (run.block?.classList.contains("message")) {
+            delay = 145; // Nghỉ nhẹ giữa các dòng lời chúc.
+          }
+        }
+
+        timer = setTimeout(typeNext, delay);
+      }
+
+      timer = setTimeout(typeNext, 120);
+    }
+
+    function prepareSecret() {
+      first.hidden = true;
+      secret.hidden = false;
+      typed.textContent = "";
+      tail.textContent = asideText;
+      question.classList.add("waiting");
+    }
+
+    function revealSecret() {
+      clearTimeout(timer);
+      clearFlight();
+      prepareSecret();
+      reading(true);
+      phase = "secret";
+      unlocked = true;
+
+      if (reduced.matches) {
+        typed.textContent = asideText;
+        tail.textContent = "";
+        question.classList.remove("waiting");
+        return;
+      }
+
+      const chars = [...asideText];
+      let count = 0;
+
+      function typeNext() {
+        count++;
+        typed.textContent = chars.slice(0, count).join("");
+        tail.textContent = chars.slice(count).join("");
+
+        if (count < chars.length) {
+          timer = setTimeout(typeNext, 70);
+        } else {
+          timer = setTimeout(() => {
+            question.classList.remove("waiting");
+            question.animate(
+              [
+                { opacity: 0, transform: "translateY(5px)" },
+                { opacity: 1, transform: "translateY(0)" }
+              ],
+              { duration: 320, easing: "ease-out" }
+            );
+          }, 460);
+        }
+      }
+
+      // Để LISTEN đứng riêng nửa giây trước khi gõ câu đầu tiên.
+      timer = setTimeout(typeNext, 520);
+    }
+
+    function startFlight() {
+      clearTimeout(timer);
+      clearFlight();
+
+      if (!reduced.matches) {
+        flying = sources.map((source, i) => {
+          const from = unlocked ? targets[destination[i]] : source;
+          const rect = from.getBoundingClientRect();
+          const font = getComputedStyle(from);
+
+          const el = document.createElement("span");
+          el.className = "flying-glyph";
+          el.setAttribute("aria-hidden", "true");
+          el.textContent = from.textContent;
+          el.style.fontFamily = font.fontFamily;
+          el.style.fontStyle = font.fontStyle;
+          el.style.fontWeight = font.fontWeight;
+          el.style.fontSize = font.fontSize;
+          el.style.lineHeight = font.lineHeight;
+          document.body.append(el);
+
+          const angle = -.87*Math.PI + i*.32*Math.PI;
+          const distance = Math.min(innerWidth*.28, innerHeight*.23, 195);
+
+          return {
+            el,
+            x: rect.left,
+            y: rect.top,
+            awayX: Math.max(10, Math.min(innerWidth-30, rect.left + Math.cos(angle)*distance)),
+            awayY: Math.max(10, Math.min(innerHeight-45, rect.top - 35 + Math.sin(angle)*distance)),
+            rotation: (i%2 ? 1 : -1) * (19+i*8)
+          };
+        });
+      }
+
+      crossedThreshold = false;
+      phase = "moving";
+      reading(false);
+      if (unlocked) prepareSecret();
+    }
+
+    function drawFlight(position) {
+      if (!flying.length) return;
+
+      const p = Math.max(0, Math.min(1, position));
+      const joining = crossedThreshold || unlocked;
+      const endChars = joining ? targets : sources;
+
+      // Đọc hết tọa độ trước khi ghi hiệu ứng để tránh ép trình duyệt
+      // tính lại bố cục riêng cho từng chữ.
+      const boxes = endChars.map(ch => ch.getBoundingClientRect());
+      const endFont = getComputedStyle(endChars[0]);
+
+      const family = endFont.fontFamily;
+      const size = endFont.fontSize;
+      const weight = endFont.fontWeight;
+      const italic = endFont.fontStyle;
+      const lineHeight = endFont.lineHeight;
+
+      flying.forEach((particle, i) => {
+        const index = joining ? destination[i] : i;
+        const home = boxes[index];
+        const x = home.left + (particle.awayX - home.left)*p;
+        const y = home.top + (particle.awayY - home.top)*p;
+        const el = particle.el;
+
+        el.style.fontFamily = family;
+        el.style.fontSize = size;
+        el.style.fontWeight = weight;
+        el.style.fontStyle = italic;
+        el.style.lineHeight = lineHeight;
+        el.textContent = endChars[index].textContent;
+
+        el.style.opacity = String(Math.max(0, 1-p/.90));
+        el.style.transform =
+          `translate(${x}px, ${y}px) rotate(${particle.rotation*p}deg) scale(${1-.78*p})`;
+      });
+    }
+
+    // Được gọi từ dòng 444 của main.js trong ảnh m gửi.
+    window.updateChristmasLetter = function (position, reveal) {
+      if (phase === "waiting") {
+        if (reveal > .55 && position <= GATHERED) showFirst();
+        return;
+      }
+
+      if ((phase === "first" || phase === "secret") && position > LEAVE) {
+        startFlight();
+      }
+
+      if (phase !== "moving") return;
+
+      if (!crossedThreshold && position >= SCATTERED) {
+        crossedThreshold = true;
+        prepareSecret();
+      }
+
+      if (position <= GATHERED && reveal > .55) {
+        if (crossedThreshold || unlocked) revealSecret();
+        else showFirst();
+        return;
+      }
+
+      drawFlight(position);
+    };
+  </script>
+</body>
+</html>

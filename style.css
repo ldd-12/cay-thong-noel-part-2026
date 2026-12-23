@@ -1,0 +1,128 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0c0312;
+  color: #fff4fa;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+main, #sky { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+main {
+  background:
+    radial-gradient(ellipse 45% 57% at 50% 48%, #672446 0%, #36112f 39%, transparent 85%),
+    radial-gradient(ellipse 75% 75% at 50% 44%, #2c0b2b, #11051b 70%, #08020e);
+}
+main.open {
+  background: radial-gradient(ellipse at 50% 37%, #2d0d26, #100417 55%, #050208);
+}
+button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  position: absolute;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 1px solid #ffcede; outline-offset: 5px; }
+#gift {
+  width: min(82vw, 54vh, 480px);
+  height: min(82vw, 54vh, 480px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: filter .4s;
+  border-radius: 24%;
+}
+#gift::before {
+  content: "";
+  position: absolute;
+  top: 73%; left: -6%; right: -6%; bottom: 0;
+  background: radial-gradient(ellipse, #120310cc 16%, #d43d8160 40%, transparent 68%);
+  filter: blur(11px);
+}
+#gift canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#gift:hover, #gift:focus-visible {
+  filter: drop-shadow(0 0 22px #ff81b86b);
+}
+#gift:hover canvas, #gift:focus-visible canvas {
+  animation: float 1.65s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-2.4%) rotate(-1deg); } }
+#gift.opening { pointer-events: none; }
+#gift.opening #lid { animation: lift .95s cubic-bezier(.24,.64,.3,1) forwards; }
+#gift.opening #box, #gift.opening::before { animation: sink .86s ease-in forwards; }
+@keyframes lift {
+  12% { transform: translateY(2%); }
+  52% { opacity: 1; }
+  to { transform: translate(-12%, -87%) rotate(-20deg); opacity: 0; }
+}
+@keyframes sink {
+  30% { opacity: 1; transform: translateY(3%); }
+  to { opacity: 0; transform: translateY(38%) scale(.72); }
+}
+#sky { pointer-events: none; z-index: 1; }
+#intro, #wish, #hint, #star { position: absolute; z-index: 2; }
+#intro {
+  width: 100%;
+  text-align: center;
+  top: 50%;
+  font-size: min(36vw, 31vh);
+  font-weight: 400;
+  text-shadow: 0 0 12px #ffb9dd, 0 0 54px #ff519c;
+  pointer-events: none;
+}
+#intro.title, h1 {
+  font-family: "Snell Roundhand", "Edwardian Script ITC", "Monotype Corsiva", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.045em;
+}
+#intro.title { font-size: min(11.2vw, 17vh); }
+#star { border-radius: 50%; transform: translate(-50%, -50%); touch-action: none; }
+#wish {
+  top: 48%;
+  left: 59%;
+  width: 40%;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 18px #fa7ab7a8;
+}
+#wish p, #wish em {
+  display: block;
+  opacity: 0;
+  transition: opacity .65s;
+}
+#wish.visible p { opacity: 1; transition-delay: .27s; }
+#wish.visible em { opacity: 1; transition-delay: .9s; }
+h1 { margin: 0; font-size: min(5vw, 9vh); }
+p { font-size: clamp(14px, 1.28vw, 23px); line-height: 1.85; margin: 1.3em 0; }
+em { color: #f8c7da; font-size: clamp(14px, 1.15vw, 21px); }
+#hint {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 100%;
+  text-align: center;
+  color: #ffe2f4a8;
+  font: clamp(9px, 2.9vw, 12px) Arial, sans-serif;
+  pointer-events: none;
+}
+#hint span + span { display: none; }
+@media (pointer: coarse), (max-width: 480px) {
+  #hint span:first-child { display: none; }
+  #hint span + span { display: inline; }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 700px) and (orientation: portrait) {
+  #wish { left: 0; width: 100%; text-align: center; top: 77%; }
+  h1 { font-size: min(10vw, 6.5vh); }
+  p, em { font-size: min(3.7vw, 2.25vh); }
+  p { line-height: 1.55; margin: .62em 0; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  p, em { font-size: min(1.98vw, 3.6vh); }
+}
+
+#littleGift { z-index: 3; transform: translate(-50%, -50%); }
+#littleGift canvas { display: block; width: 100%; transition: transform .3s, filter .3s; }
+#littleGift:hover canvas, #littleGift:focus-visible canvas { transform: translateY(-4px); filter: drop-shadow(0 0 7px #ff9ec5); }
+#hint { padding: 0 8px; }
